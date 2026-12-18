@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Previw-Plias</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #101116;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    background: #191a22;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    color: #ff3158;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.search {
+    padding: 12px 16px;
+    border-radius: 25px;
+    border: none;
+    background: #292a34;
+    color: white;
+    width: 250px;
+}
+
+.hero {
+    padding: 50px 7%;
+    background: linear-gradient(120deg,#38203f,#151620);
+}
+
+.hero h1 {
+    font-size: 36px;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    color: #bbb;
+}
+
+.categories {
+    padding: 25px 7%;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.categories button {
+    background: #292a34;
+    border: none;
+    color: white;
+    padding: 11px 22px;
+    border-radius: 25px;
+    cursor: pointer;
+}
+
+.categories button:hover {
+    background: #ff3158;
+}
+
+.container {
+    padding: 10px 7% 50px;
+}
+
+.container h2 {
+    margin-bottom: 22px;
+}
+
+.videos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill,minmax(220px,1fr));
+    gap: 22px;
+}
+
+.video-card {
+    background: #1c1d25;
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.video-card:hover {
+    transform: translateY(-5px);
+}
+
+.thumbnail {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+}
+
+.video-info {
+    padding: 15px;
+}
+
+.video-info h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.video-info p {
+    color: #aaa;
+    font-size: 13px;
+}
+
+footer {
+    background: #191a22;
+    text-align: center;
+    padding: 25px;
+    color: #999;
+}
+
+#player {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.96);
+    z-index: 100;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.player-content {
+    width: 100%;
+    max-width: 900px;
+}
+
+.player-content video {
+    width: 100%;
+    border-radius: 10px;
+}
+
+.close {
+    display: block;
+    text-align: right;
+    font-size: 28px;
+    cursor: pointer;
+    margin-bottom: 12px;
+}
+
+@media(max-width:600px) {
+    header {
+        padding: 15px 5%;
+    }
+
+    .search {
+        width: 100%;
+    }
+
+    .hero {
+        padding: 35px 5%;
+    }
+
+    .container {
+        padding: 10px 5% 35px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">CONADEY</div>
+    <input
+        type="text"
+        class="search"
+        id="search"
+        placeholder="Share video..."
+    >
+</header>
+
+<section class="hero">
+    <h1></h1>
+    <p></p>
+</section>
+
+<div class="categories">
+    <button onclick="filterVideos('all')"></button>
+    <button onclick="filterVideos('Terbaru')"></button>
+    <button onclick="filterVideos('Popular')">Popular</button>
+</div>
+
+<section class="container">
+    <h2>Clic Video</h2>
+
+    <div class="videos" id="videos">
+
+        <!-- VIDEO 1 -->
+        <div class="video-card" data-category="Terbaru"
+        onclick="playVideo('https://cdn2.videy.co/Eowd5qbE1.mp4')">
+
+            <img class="thumbnail"
+            src="https://scontent-cgk2-1.xx.fbcdn.net/v/t39.30808-6/926872305_122117891571556408_1779344355597639723_n.jpg?stp=dst-jpg_tt6&cstp=mx1280x960&ctp=s1280x960&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=azb0niJOMnkQ7kNvwGJzxN8&_nc_oc=Ado4fa-BhE0Wk8yjyiSl19ySzHOAAokHr69KLoBO9kHtSeQNKWCb9EEV0l0Ghgb9aHI&_nc_zt=23&_nc_ht=scontent-cgk2-1.xx&_nc_gid=N6vFJwmxRyiqg5IqAlueqA&_nc_ss=7b3a8&oh=00_AQUN47ZD_foQlFPgMV9zPffnV5WzwCMMxwiD6yw2jrpguw&oe=6B2A79C2">
+
+            <div class="video-info">
+                <h3>Video Ceks</h3>
+                <p>CONADEY Collection</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- VIDEO PLAYER -->
+<div id="player">
+    <div class="player-content">
+        <span class="close" onclick="closeVideo()">✕</span>
+        <video id="videoPlayer" controls playsinline></video>
+    </div>
+</div>
+
+<footer>
+    © 2026 CONADEY - All Rights Reserved
+</footer>
+
+<script>
+
+function playVideo(url) {
+    const player = document.getElementById("player");
+    const video = document.getElementById("videoPlayer");
+
+    video.src = url;
+    player.style.display = "flex";
+    video.play();
+}
+
+function closeVideo() {
+    const video = document.getElementById("videoPlayer");
+
+    video.pause();
+    video.src = "";
+
+    document.getElementById("player").style.display = "none";
+}
+
+function filterVideos(category) {
+    document.querySelectorAll(".video-card").forEach(card => {
+        card.style.display =
+            category === "all" ||
+            card.dataset.category === category
+            ? "block" : "none";
+    });
+}
+
+document.getElementById("search").addEventListener("input", function() {
+
+    const keyword = this.value.toLowerCase();
+
+    document.querySelectorAll(".video-card").forEach(card => {
+
+        card.style.display =
+            card.innerText.toLowerCase().includes(keyword)
+            ? "block" : "none";
+
+    });
+
+});
+
+</script>
+
+</body>
+<script src="https://pl28402089.profitableratecpmnetwork.com/6c/1d/05/6c1d0536acad103ecacaf0e1ddbcfe1e.js"></script>
+</html>
+<!-- Histats.com  START  (aync)-->
+<script type="text/javascript">var _Hasync= _Hasync|| [];
+_Hasync.push(['Histats.start', '1,5000507,4,0,0,0,00010000']);
+_Hasync.push(['Histats.fasi', '1']);
+_Hasync.push(['Histats.track_hits', '']);
+(function() {
+var hs = document.createElement('script'); hs.type = 'text/javascript'; hs.async = true;
+hs.src = ('//s10.histats.com/js15_as.js');
+(document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(hs);
+})();</script>
+<noscript><a href="/" target="_blank"><img  src="//sstatic1.histats.com/0.gif?5000507&101" alt="" border="0"></a></noscript>
+<!-- Histats.com  END  -->
+
